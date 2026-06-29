@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIGHT CITY // 演示页面</title>
+<style>
+  :root {
+    /* color */
+    --color-primary:   #00F0FF;
+    --color-secondary: #FF003C;
+    --color-accent:    #FCEE0A;
+    --color-bg:        #0A0A0F;
+    --color-card:      #15151F;
+    --color-elevated:  #252535;
+    --color-text:      #F0F0FA;
+    --color-text-soft: #8A8AA0;
+    --color-border:    #252535;
+    --color-success:   #00FF88;
+    --color-warning:   #FCEE0A;
+    --color-error:     #FF003C;
+    --color-info:      #00F0FF;
+
+    /* typography */
+    --font-heading: 'Rajdhani', 'Orbitron', 'PingFang SC', sans-serif;
+    --font-body:    'Inter', 'PingFang SC', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    --fs-display: 64px;
+    --fs-h1:      48px;
+    --fs-h2:      32px;
+    --fs-h3:      24px;
+    --fs-body:    16px;
+    --fs-small:   14px;
+    --fs-caption: 12px;
+
+    /* spacing */
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  24px;
+    --space-6:  32px;
+    --space-7:  48px;
+    --space-8:  64px;
+    --space-9:  96px;
+
+    /* shape */
+    --radius-sm:   2px;
+    --radius-md:   4px;
+    --radius-lg:   8px;
+    --radius-pill: 9999px;
+
+    /* elevation */
+    --shadow-low:    0 0 8px rgba(0, 240, 255, 0.3);
+    --shadow-medium: 0 0 16px rgba(0, 240, 255, 0.4), 0 0 4px rgba(0, 240, 255, 0.6);
+    --shadow-high:   0 0 32px rgba(0, 240, 255, 0.5), 0 0 8px rgba(0, 240, 255, 0.7);
+
+    /* motion */
+    --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+    --dur-micro:    100ms;
+    --dur-normal:   200ms;
+    --dur-macro:    400ms;
+
+    /* layout */
+    --max-width: 1440px;
+    --gutter:    32px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+    overflow-x: hidden;
+  }
+
+  /* 背景渐变动画 */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 60, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(252, 238, 10, 0.04) 0%, transparent 50%);
+    animation: bg-shift 20s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+  }
+  @keyframes bg-shift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50%      { transform: translate(-5%, 5%) rotate(5deg); }
+  }
+
+  /* 粒子画布 */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    position: relative;
+    z-index: 1;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-size: var(--fs-h1);
+    color: var(--color-primary);
+    text-shadow: 0 0 16px rgba(0, 240, 255, 0.5);
+    font-weight: 700;
+  }
+  h2 { font-size: var(--fs-h2); color: var(--color-text); margin-bottom: var(--space-5); }
+  h3 { font-size: var(--fs-h3); color: var(--color-primary); margin-bottom: var(--space-3); }
+  .display {
+    font-size: var(--fs-display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    margin-bottom: var(--space-5);
+  }
+  .accent { color: var(--color-primary); text-shadow: 0 0 16px rgba(0, 240, 255, 0.5); }
+  .warn   { color: var(--color-secondary); text-shadow: 0 0 16px rgba(255, 0, 60, 0.5); }
+
+  /* Hero */
+  .hero {
+    padding: var(--space-9) 0;
+    text-align: center;
+    position: relative;
+  }
+  .hero .display { font-size: clamp(40px, 8vw, 96px); }
+  .hero .sub {
+    font-family: var(--font-mono);
+    color: var(--color-text-soft);
+    font-size: var(--fs-small);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--color-text-soft);
+    max-width: 640px;
+    margin: 0 auto var(--space-7);
+  }
+
+  /* 按钮 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--fs-body);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: all var(--dur-micro) var(--ease-default);
+    text-decoration: none;
+  }
+  .btn:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    box-shadow: var(--shadow-medium);
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+  .btn-primary:hover {
+    box-shadow: var(--shadow-high);
+    transform: translateY(-2px);
+  }
+
+  /* Features grid */
+  .features {
+    padding: var(--space-9) 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+  }
+  .card {
+    background: rgba(21, 21, 31, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-low);
+    transition: all var(--dur-normal) var(--ease-default);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-medium);
+  }
+  .card .icon {
+    font-family: var(--font-mono);
+    color: var(--color-primary);
+    font-size: 32px;
+    margin-bottom: var(--space-4);
+  }
+  .card p {
+    color: var(--color-text-soft);
+    font-size: var(--fs-small);
+  }
+
+  /* Status panel */
+  .status {
+    margin: var(--space-7) auto;
+    max-width: 480px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-sm);
+  }
+  .status .row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-1) 0;
+  }
+  .status .label { color: var(--color-text-soft); }
+  .status .value { color: var(--color-primary); }
+  .status .ok    { color: var(--color-success); }
+
+  /* Footer */
+  footer {
+    padding: var(--space-7) 0 var(--space-9);
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-9);
+  }
+  footer p {
+    font-family: var(--font-mono);
+    color: var(--color-text-soft);
+    font-size: var(--fs-caption);
+    letter-spacing: 0.1em;
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    body::before, #particles { display: none; }
+  }
+
+  /* 移动端 */
+  @media (max-width: 768px) {
+    :root { --fs-display: 40px; --fs-h1: 32px; }
+    .container { padding: 0 var(--space-5); }
+  }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<section class="hero">
+  <div class="container">
+    <div class="sub">// System Online</div>
+    <h1 class="display">NIGHT <span class="accent">CITY</span></h1>
+    <p>用 Design DNA 重新生成的设计演示页。这份 HTML 完全由 <code>example-cyberpunk-dna.json</code> 驱动生成——所有颜色、字体、间距、阴影、动效都来自 DNA。</p>
+    <a href="#features" class="btn btn-primary">JACK IN &gt;&gt;</a>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="container">
+    <h2>// <span class="accent">Capabilities</span></h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">01</div>
+        <h3>Style Extraction</h3>
+        <p>从截图、URL 提取结构化设计 DNA，覆盖颜色、字体、间距、布局、形状、阴影、动效 8 大核心层。</p>
+      </div>
+      <div class="card">
+        <div class="icon">02</div>
+        <h3>Self-contained HTML</h3>
+        <p>单文件交付，inline CSS + JS，无需构建，双击在浏览器打开即用。</p>
+      </div>
+      <div class="card">
+        <div class="icon">03</div>
+        <h3>Token-driven</h3>
+        <p>所有视觉值通过 CSS 变量输出，改一个 DNA 字段，整页风格自动调整。</p>
+      </div>
+      <div class="card">
+        <div class="icon">04</div>
+        <h3>Effects Layer</h3>
+        <p>可选效果层：粒子、3D、滚动触发、毛玻璃、霓虹辉光——按需启用。</p>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="row"><span class="label">[DNA]</span><span class="value ok">loaded</span></div>
+      <div class="row"><span class="label">[core]</span><span class="value ok">8/8 filled</span></div>
+      <div class="row"><span class="label">[effects]</span><span class="value">5 enabled</span></div>
+      <div class="row"><span class="label">[render]</span><span class="value ok">single-file.html</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>// GENERATED FROM DNA · CATCH-WEB v0.1</p>
+  </div>
+</footer>
+
+<script>
+  // 粒子效果（connected-nodes 简化版）
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const COUNT = 40;
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3
+    });
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    // 画节点
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+    });
+    // 画连线
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 120) * 0.3})`;
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+    // 画点
+    particles.forEach(p => {
+      ctx.fillStyle = 'rgba(0, 240, 255, 0.6)';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // prefers-reduced-motion 回退
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    canvas.style.display = 'none';
+  }
+</script>
+</body>
+</html>
