@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Nord // An independent creative studio</title>
+<style>
+  :root {
+    /* ==== 来自 vv-dna.json 的 CSS 变量映射 ==== */
+    --color-primary:    #211F1F;
+    --color-secondary:  #EE3335;
+    --color-bg:         #F5F2ED;
+    --color-card:       #FAFAFA;
+    --color-elevated:   #FFFFFF;
+    --color-text:       #211F1F;
+    --color-text-soft:  #5D6C7B;
+    --color-text-mute:  #AAADB0;
+    --color-border:     #E2E2E2;
+    --color-divider:    #E2E2E2;
+    --color-success:    #2D8F4E;
+    --color-warning:    #D97706;
+    --color-error:      #EE3335;
+    --color-info:       #3898EC;
+
+    --font-heading: 'Feature Display', 'Review', Georgia, 'PingFang SC', serif;
+    --font-body:    'Review', Georgia, 'PingFang SC', serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    --fs-display: clamp(72px, 14vw, 200px);
+    --fs-h1:      clamp(48px, 8vw, 96px);
+    --fs-h2:      clamp(32px, 4vw, 64px);
+    --fs-h3:      clamp(24px, 3vw, 48px);
+    --fs-body:    18px;
+    --fs-small:   14px;
+    --fs-caption: 12px;
+
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  24px;
+    --space-6:  32px;
+    --space-7:  48px;
+    --space-8:  64px;
+    --space-9:  96px;
+    --space-10: 160px;
+
+    --radius-sm:   2px;
+    --radius-md:   4px;
+    --radius-lg:   10px;
+    --radius-pill: 9999px;
+
+    --shadow-low:    0 1px 2px rgba(33, 31, 31, 0.04);
+    --shadow-medium: 0 4px 12px rgba(33, 31, 31, 0.06);
+    --shadow-high:   0 12px 32px rgba(33, 31, 31, 0.08);
+
+    --ease-default: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-out:     cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in:      cubic-bezier(0.86, 0, 0.07, 1);
+    --dur-micro:  200ms;
+    --dur-normal: 300ms;
+    --dur-macro:  600ms;
+
+    --max-width: 1440px;
+    --gutter:    32px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 { font-size: var(--fs-h1); font-weight: 900; letter-spacing: -0.03em; }
+  h2 { font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.02em; }
+  h3 { font-size: var(--fs-h3); font-weight: 700; }
+  p  { letter-spacing: 0.01em; }
+
+  .container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  /* ============== HERO ============== */
+  .hero {
+    padding: var(--space-10) 0 var(--space-9);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+  }
+  .hero .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-text-soft);
+    margin-bottom: var(--space-6);
+  }
+  .hero .display {
+    font-family: var(--font-heading);
+    font-size: var(--fs-display);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--space-6);
+  }
+  .hero .display .accent { color: var(--color-secondary); }
+  .hero .display .break { display: block; }
+  .hero .lede {
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--color-text);
+    max-width: 640px;
+    margin-bottom: var(--space-7);
+  }
+  .hero .meta {
+    display: flex;
+    gap: var(--space-7);
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    color: var(--color-text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .hero .meta span strong { color: var(--color-text); font-weight: 500; }
+
+  /* ============== ETYMOLOGY ============== */
+  .etymology {
+    padding: var(--space-10) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+  .etymology .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-9);
+  }
+  .etymology .word {
+    font-family: var(--font-heading);
+    font-size: var(--fs-h1);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+  .etymology .word-num {
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    color: var(--color-text-mute);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+  .etymology .definition {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--color-text);
+    max-width: 480px;
+  }
+
+  /* ============== PRINCIPLES ============== */
+  .principles {
+    padding: var(--space-10) 0;
+    border-top: 1px solid var(--color-divider);
+  }
+  .principles h2 { margin-bottom: var(--space-9); }
+  .principles .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-7) var(--space-8);
+  }
+  .principle {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .principle .num {
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    color: var(--color-secondary);
+    letter-spacing: 0.2em;
+    margin-bottom: var(--space-3);
+  }
+  .principle h3 {
+    font-size: 32px;
+    margin-bottom: var(--space-4);
+  }
+  .principle p {
+    color: var(--color-text-soft);
+    font-size: 16px;
+  }
+
+  /* ============== CTA ============== */
+  .cta-block {
+    padding: var(--space-10) 0;
+    border-top: 1px solid var(--color-divider);
+    text-align: center;
+  }
+  .cta-block h2 {
+    margin-bottom: var(--space-7);
+  }
+  .cta-block .actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-6);
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--dur-normal) var(--ease-default);
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--color-secondary);
+    color: white;
+  }
+  .btn-primary:hover {
+    background: #C7282A;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-high);
+  }
+  .btn-ghost {
+    color: var(--color-text);
+    border-color: var(--color-text);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* ============== FOOTER ============== */
+  footer {
+    padding: var(--space-7) 0 var(--space-8);
+    border-top: 1px solid var(--color-divider);
+    font-family: var(--font-mono);
+    font-size: var(--fs-caption);
+    color: var(--color-text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  footer .row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ============== SCROLL-TRIGGERED ANIMATION ============== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--dur-macro) var(--ease-out),
+                transform var(--dur-macro) var(--ease-out);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============== MOBILE ============== */
+  @media (max-width: 768px) {
+    .etymology .grid-2,
+    .principles .grid-4 { grid-template-columns: 1fr; gap: var(--space-7); }
+    .hero .meta { flex-direction: column; gap: var(--space-3); }
+  }
+
+  /* ============== REDUCED MOTION ============== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">// Atelier Nord — Independent since 2018</div>
+    <h1 class="display">
+      <span class="break">A creative studio</span>
+      <span class="break accent">of <em>patience</em></span>
+    </h1>
+    <p class="lede">
+      We make films, stories, and quiet objects for brands that believe
+      the most powerful thing a frame can do is <em>wait</em>.
+    </p>
+    <div class="meta">
+      <span><strong>08</strong> makers</span>
+      <span><strong>02</strong> cities</span>
+      <span><strong>147</strong> projects</span>
+      <span><strong>—</strong> award chasing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ETYMOLOGY ============ -->
+<section class="etymology">
+  <div class="container">
+    <div class="grid-2">
+      <div class="reveal">
+        <div class="word-num">Meaning / 01</div>
+        <h2 class="word">Nord</h2>
+        <p class="definition">
+          To evoke a sense of <em>stillness</em>, of working in long light
+          and slow weather, where every project earns its frame by sitting
+          with the subject long enough to be trusted.
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="word-num">Meaning / 02</div>
+        <h2 class="word">Atelier</h2>
+        <p class="definition">
+          To provide an <em>unfiltered</em> and genuine portrayal of
+          process, allowing viewers to connect with the raw making
+          behind the polished final object.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="principles">
+  <div class="container">
+    <h2 class="reveal">// Four principles, applied slowly</h2>
+    <div class="grid-4">
+      <div class="principle reveal">
+        <div class="num">// 01</div>
+        <h3>Patience</h3>
+        <p>
+          We move toward what is real, not what is fast. No performance,
+          no shortcut. The frame is not the product — the time you sat
+          with the subject is.
+        </p>
+      </div>
+      <div class="principle reveal">
+        <div class="num">// 02</div>
+        <h3>Grit</h3>
+        <p>
+          We don't look away. Not when it cracks, not when it hurts.
+          Vulnerability is the doorway, but it is endurance that gets
+          us through to the other side.
+        </p>
+      </div>
+      <div class="principle reveal">
+        <div class="num">// 03</div>
+        <h3>Humility</h3>
+        <p>
+          We arrive open. Listening before shaping, observing before
+          deciding. The story is not ours to force — it is ours to find.
+        </p>
+      </div>
+      <div class="principle reveal">
+        <div class="num">// 04</div>
+        <h3>Evolve</h3>
+        <p>
+          The world keeps shifting, so we keep moving. New textures,
+          new tools, new ways of seeing — always anchored in something
+          human.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-block">
+  <div class="container reveal">
+    <h2>Start a slow<br>conversation →</h2>
+    <div class="actions">
+      <a href="mailto:hello@atelier-nord.example" class="btn btn-primary">Send a brief</a>
+      <a href="#" class="btn btn-ghost">Read our notes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <span>© 2026 Atelier Nord</span>
+      <span>// Generated from DNA via catch-web</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-up (DNA.effects.scroll.triggered)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // 小延迟让多个元素错开显示
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

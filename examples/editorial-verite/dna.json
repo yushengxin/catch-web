@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "name": "Editorial-Vérité",
+    "source": "https://www.voyeurverite.com/ （Webflow 站点，106KB HTML + 124KB CSS）",
+    "extracted_at": "2026-06-29T13:32:00+08:00",
+    "version": "0.1"
+  },
+  "core": {
+    "color": {
+      "primary":   { "hex": "#211F1F", "role": "正文 / 标题文字" },
+      "secondary": { "hex": "#EE3335", "role": "CTA / 强调 / 焦点" },
+      "accent":    { "hex": "#211F1F", "role": "未使用，纯黑为深色背景" },
+      "neutral": {
+        "scale": ["#FAFAFA", "#F5F2ED", "#E2E2E2", "#C8C8C8", "#AAADB0", "#5D6C7B", "#211F1F"],
+        "usage": "米色铺底，深色文字，灰色为辅助线/分隔"
+      },
+      "semantic": {
+        "success": "#2D8F4E",
+        "warning": "#D97706",
+        "error":   "#EE3335",
+        "info":    "#3898EC"
+      },
+      "surface": {
+        "background": "#F5F2ED",
+        "card":       "#FAFAFA",
+        "elevated":   "#FFFFFF"
+      },
+      "contrast_strategy": "subtle-layers"
+    },
+    "typography": {
+      "font_families": {
+        "heading": "'Feature Display', 'Review', Georgia, 'PingFang SC', serif",
+        "body":    "'Review', Georgia, 'PingFang SC', serif",
+        "mono":    "'JetBrains Mono', monospace"
+      },
+      "scale": {
+        "display": { "size": "clamp(72px, 14vw, 200px)", "weight": 900, "line_height": 0.9,  "tracking": "-0.04em" },
+        "h1":      { "size": "clamp(48px, 8vw, 96px)",  "weight": 900, "line_height": 1.0,  "tracking": "-0.03em" },
+        "h2":      { "size": "clamp(32px, 4vw, 64px)",  "weight": 700, "line_height": 1.1,  "tracking": "-0.02em" },
+        "h3":      { "size": "clamp(24px, 3vw, 48px)",  "weight": 700, "line_height": 1.2 },
+        "body":    { "size": "18px",                    "weight": 400, "line_height": 1.6, "tracking": "0.025em" },
+        "small":   { "size": "14px",                    "weight": 400, "line_height": 1.5 },
+        "caption": { "size": "12px",                    "weight": 500, "line_height": 1.4, "tracking": "0.05em" }
+      },
+      "style_notes": "全站衬线字体（Review / Feature Display），编辑感强。display 字号极大（最高 8.7rem / 139px），hero 区域靠大字号 + 900 字重撑场"
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale":     ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px", "96px", "160px"],
+      "density":   "spacious",
+      "section_rhythm": "章节间 96-160px（奢侈留白），组件间 32-48px，元素间 16-24px"
+    },
+    "layout": {
+      "max_width": "1440px",
+      "columns":   12,
+      "gutter":    "32px",
+      "breakpoints": {
+        "sm": "479px",
+        "md": "767px",
+        "lg": "991px",
+        "xl": "1440px"
+      },
+      "alignment":  "asymmetric",
+      "grid_type":  "css-grid"
+    },
+    "shape": {
+      "border_radius": {
+        "sm":   "2px",
+        "md":   "4px",
+        "lg":   "10px",
+        "pill": "9999px"
+      },
+      "border": {
+        "default": "1px solid #E2E2E2",
+        "thick":   "2px solid #211F1F",
+        "accent":  "1px solid #EE3335"
+      },
+      "divider": "1px solid #E2E2E2"
+    },
+    "elevation": {
+      "levels": {
+        "low":    "0 1px 2px rgba(33, 31, 31, 0.04)",
+        "medium": "0 4px 12px rgba(33, 31, 31, 0.06)",
+        "high":   "0 12px 32px rgba(33, 31, 31, 0.08)"
+      },
+      "strategy": "soft",
+      "depth_cues": "subtle-shadows"
+    },
+    "motion": {
+      "easing": {
+        "default": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "ease_in":  "cubic-bezier(0.86, 0, 0.07, 1)",
+        "ease_out": "cubic-bezier(0.23, 1, 0.32, 1)"
+      },
+      "duration": {
+        "micro":  "200ms",
+        "normal": "300ms",
+        "macro":  "600ms"
+      },
+      "philosophy": "cinematic"
+    },
+    "mood": {
+      "words":  ["editorial", "cinematic", "intimate", "patient", "truthful"],
+      "genre":  "luxury-editorial",
+      "tone":   "慢节奏、有重量、文学感、克制",
+      "avoid":  ["花哨动效", "鲜艳渐变", "圆角可爱", "急促过渡", "过度的 UI 元素"]
+    }
+  },
+  "effects": {
+    "background": {
+      "type": "solid",
+      "description": "米色 (#F5F2ED) 纯色铺底，章节间靠大量留白区分",
+      "params": null
+    },
+    "particles": null,
+    "three_d": null,
+    "scroll": {
+      "parallax":  { "enabled": false },
+      "triggered": { "enabled": true, "type": "fade-up" },
+      "scrub":     { "enabled": false }
+    },
+    "text": {
+      "type":    "split-letter",
+      "split":   "by-word",
+      "trigger": "on-scroll"
+    },
+    "cursor": null,
+    "glassmorphism": null
+  },
+  "notes": [
+    "Webflow 默认带的链接色 #3898ec、#0082f3 是模板样式，实际 CTA 用 #ee3335（红）",
+    "hero 区域字号最大 8.7rem（约 139px），是全站视觉重点",
+    "字体 'Review' 和 'Feature Display' 是商业字体（来自 Pangram Pangram），没有免费替代；用 Georgia / Times 做 fallback 兜底",
+    "没有用 IntersectionObserver，但发现 gsap 和 p5.js 引用——可能用 GSAP ScrollTrigger 替代",
+    "调色板极简：3 个核心色（米色背景 / 深色文字 / 红色 CTA）",
+    "圆角极克制：最大 10px，多数元素 2-4px 微圆角",
+    "页面单色调：90% 是米色 + 深色，红色只在 hover/CTA 出现"
+  ]
+}
